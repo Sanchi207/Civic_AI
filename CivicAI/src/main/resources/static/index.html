@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CivicAI | Report a civic issue</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+</head>
+<body>
+<header class="topbar"><a class="brand" href="/">Civic<span>AI</span></a><nav><a href="/">Report Issue</a><a href="/track.html">Track Complaint</a><a href="/login.html">Login</a><a href="/signup.html">Signup</a><a href="/admin.html">Admin</a></nav></header>
+<main class="container">
+  <section class="hero"><div><p class="eyebrow">SMARTER CITIES START WITH YOU</p><h1>Report it. Track it.<br><span>Resolve it.</span></h1><p>Help make your neighbourhood safer, cleaner and better.</p></div><div class="hero-mark">🏙️</div></section>
+  <section class="panel">
+    <div class="section-heading"><div><p class="eyebrow">CITIZEN PORTAL</p><h2>Report a civic issue</h2></div><span class="pill">Takes 2 minutes</span></div>
+    <form id="complaintForm">
+      <div class="form-grid">
+        <label>Full name<input name="citizenName" required placeholder="Enter your name" readonly></label>
+        <label>Mobile number<input name="mobile" required pattern="[0-9+ -]{8,15}" placeholder="Enter mobile number" readonly></label>
+        <label class="full">Issue title<input name="title" required placeholder="e.g. Large pothole near main road"></label>
+        <label>Issue category<select name="category"><option value="OTHER">Select / let system suggest</option><option value="DAMAGED_ROAD">Damaged road / pothole</option><option value="GARBAGE">Garbage accumulation</option><option value="WATER_LEAKAGE">Water leakage</option><option value="DRAINAGE">Drainage problem</option><option value="STREETLIGHT">Streetlight not working</option></select></label>
+        <label>Photograph<input name="image" type="file" accept="image/*"><small>Image only, maximum 5 MB</small></label>
+        <label class="full">Describe the issue<textarea name="description" rows="3" placeholder="Add details. Mention danger or urgency if applicable."></textarea></label>
+      </div>
+      <div class="location-row"><div><b>📍 Location</b><p id="locationText">Location not added yet.</p></div><button type="button" class="btn btn-light" id="gpsBtn">Use my GPS</button></div>
+      <input type="hidden" name="latitude" id="latitude"><input type="hidden" name="longitude" id="longitude">
+      <div id="map" class="map"></div>
+      <p class="note">Possible duplicates are suggested when a complaint has the same category, is within 100 metres, and has similar wording. An administrator reviews every suggestion. Demo classification: the system suggests a category from the issue description. Photo-based AI recognition is not enabled in this MVP.</p>
+      <button class="btn btn-primary" type="submit" id="submitBtn">Submit complaint →</button>
+      <p id="formMessage" class="message"></p>
+    </form>
+  </section>
+  <section class="quick-links"><a class="mini-card" href="/track.html">🔎 <b>Track your complaint</b><span>Check the latest status</span></a><a class="mini-card" href="/admin.html">📊 <b>Department dashboard</b><span>View and manage reported issues</span></a></section>
+</main>
+<footer>© 2026 CivicAI · Building better communities together</footer>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script><script src="/js/app.js"></script>
+</body></html>
